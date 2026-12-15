@@ -2,7 +2,7 @@
 #include "kernel/procinfo.h"
 #include "user/user.h"
 
-#define HIJOS 3
+#define HIJOS       3
 #define ITERACIONES 200000000
 
 volatile uint resultado;
@@ -98,9 +98,7 @@ main(void)
 
     for (j = 0; j < creados; j++) {
       if (procesos[i].pid == pids[j]) {
-        printf("%d\t%d\t\t%s\n",
-               procesos[i].pid,
-               procesos[i].dispatches,
+        printf("%d\t%d\t\t%s\n", procesos[i].pid, procesos[i].dispatches,
                procesos[i].name);
       }
     }

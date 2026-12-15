@@ -746,15 +746,13 @@ kgetprocs(uint64 addr, int max)
       info.pid = p->pid;
       info.dispatches = p->dispatches;
 
-      safestrcpy(info.state, proc_state_name(p->state),
-                 sizeof(info.state));
+      safestrcpy(info.state, proc_state_name(p->state), sizeof(info.state));
 
       safestrcpy(info.name, p->name, sizeof(info.name));
 
       release(&p->lock);
 
-      if (copyout(current->pagetable, current->sz,
-                  addr + count * sizeof(info),
+      if (copyout(current->pagetable, current->sz, addr + count * sizeof(info),
                   (char *)&info, sizeof(info)) < 0) {
         return -1;
       }
