@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include "procinfo.h"
 
 struct cpu cpus[NCPU];
 
@@ -124,6 +125,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->dispatches = 0;
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -167,6 +169,7 @@ freeproc(struct proc *p)
   p->chan = 0;
   p->killed = 0;
   p->xstate = 0;
+  p->dispatches = 0;
   p->state = UNUSED;
 }
 
@@ -449,6 +452,8 @@ scheduler(void)
         // to release its lock and then reacquire it
         // before jumping back to us.
         p->state = RUNNING;
+        p->dispatches++;
+
         c->proc = p;
         swtch(&c->context, &p->context);
 
@@ -700,4 +705,63 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+
+// Convierte el estado del proceso en una cadena de texto.
+static char *
+proc_state_name(enum procstate state)
+{
+  switch (state) {
+  case USED:
+    return "USED";
+  case SLEEPING:
+    return "SLEEPING";
+  case RUNNABLE:
+    return "RUNNABLE";
+  case RUNNING:
+    return "RUNNING";
+  case ZOMBIE:
+    return "ZOMBIE";
+  default:
+    return "UNKNOWN";
+  }
+}
+
+// Obtiene la informacion de los procesos y la copia al usuario.
+int
+kgetprocs(uint64 addr, int max)
+{
+  int count = 0;
+  struct proc *p;
+  struct procinfo info;
+  struct proc *current = myproc();
+
+  if (max < 0 || max > NPROC)
+    return -1;
+
+  for (p = proc; p < &proc[NPROC] && count < max; p++) {
+    acquire(&p->lock);
+
+    if (p->state != UNUSED) {
+      info.pid = p->pid;
+      info.dispatches = p->dispatches;
+
+      safestrcpy(info.state, proc_state_name(p->state), sizeof(info.state));
+
+      safestrcpy(info.name, p->name, sizeof(info.name));
+
+      release(&p->lock);
+
+      if (copyout(current->pagetable, current->sz, addr + count * sizeof(info),
+                  (char *)&info, sizeof(info)) < 0) {
+        return -1;
+      }
+
+      count++;
+    } else {
+      release(&p->lock);
+    }
+  }
+
+  return count;
 }
