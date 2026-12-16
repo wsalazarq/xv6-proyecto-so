@@ -44,3 +44,4 @@ entry("pause");
 entry("uptime");
 entry("sync");
 entry("getprocs");
+entry("meminfo");  #genera la instrucción necesaria para que los programas de usuario invoquen la llamada número 24.
