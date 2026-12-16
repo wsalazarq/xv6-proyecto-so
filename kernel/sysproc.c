@@ -139,9 +139,9 @@ sys_meminfo(void)
   info.free_memory = info.free_pages * PGSIZE;
   info.process_virtual_memory = myproc()->sz;  //obtiene el tamaño virtual registrado del proceso actual.
 
-  if (copyout(myproc()->pagetable, addr,
-              (char *)&info, sizeof(info)) < 0)
-    return -1;
+  if (copyout(myproc()->pagetable, myproc()->sz, addr,
+            (char *)&info, sizeof(info)) < 0)
+  return -1;
 
   return 0;
 }

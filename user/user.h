@@ -1,4 +1,5 @@
 #include "kernel/procinfo.h"
+#include "kernel/meminfo.h" //declarar llamada
 
 #define SBRK_ERROR ((char *)-1)
 struct stat;
@@ -27,6 +28,7 @@ int pause(int);
 int uptime(void);
 int sync(void);
 int getprocs(struct procinfo *, int);
+int meminfo(struct meminfo *);  //recibir los datos en una struct meminfo.
 
 // ulib.c
 int stat(const char *, struct stat *);
