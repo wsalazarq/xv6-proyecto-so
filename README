@@ -2,9 +2,9 @@
 
 ## 1. Integrantes
 
-- [Willian Arturo Salazar Quispe]
-- [Diana Belinda Mamani Ramos]
-- [Adrian Eliel Socualaya Feliciano]
+- Willian Arturo Salazar Quispe
+- Diana Belinda Mamani Ramos
+- Adrian Eliel Socualaya Feliciano
 
 ## 2. Descripción del proyecto
 
@@ -146,7 +146,7 @@ Para salir del emulador QEMU, utilizar la combinación de teclas:
 
 ## 7. Comandos implementados y ejemplos de uso
 
-### 7.1. Comando meminfo – Información de memoria
+### 7.1. Comando `meminfo` – Información de memoria
 
 Permite consultar información sobre la memoria física y virtual del proceso actual.
 
@@ -163,7 +163,7 @@ meminfo
 - Cantidad de memoria física libre.
 - Tamaño de memoria virtual del proceso.
 
-### 7.2. Comando memtest – Prueba de memoria
+### 7.2. Comando `memtest` – Prueba de memoria
 
 Permite comprobar cómo cambia la disponibilidad de memoria física al reservar y liberar páginas.
 
@@ -181,7 +181,7 @@ El programa realiza tres mediciones:
 
 De esta manera, permite observar las variaciones de memoria física libre durante el proceso.
 
-### 7.3. Comando psinfo – Información de procesos
+### 7.3. Comando `psinfo` – Información de procesos
 
 Permite visualizar los procesos activos del sistema y consultar información relacionada con su ejecución.
 
@@ -193,12 +193,12 @@ psinfo
 
 **Información mostrada:**
 
-- PID: identificador del proceso.
-- STATE: estado actual del proceso.
-- DISPATCHES: cantidad de veces que el planificador le ha asignado el procesador.
-- NAME: nombre del proceso.
+- `PID`: identificador del proceso.
+- `STATE`: estado actual del proceso.
+- `DISPATCHES`: cantidad de veces que el planificador le ha asignado el procesador.
+- `NAME`: nombre del proceso.
 
-### 7.4. Programa getproctest – Pruebas de la llamada al sistema
+### 7.4. Programa `getproctest` – Pruebas de la llamada al sistema
 
 Permite comprobar el funcionamiento de la llamada al sistema `getprocs` mediante diferentes escenarios.
 
@@ -218,7 +218,7 @@ El programa comprueba:
 
 Los resultados permiten verificar el manejo de parámetros incorrectos y el retorno de errores.
 
-### 7.5. Programa cpuwork – Prueba de carga del procesador
+### 7.5. Programa `cpuwork` – Prueba de carga del procesador
 
 Permite generar carga de CPU mediante la creación de procesos hijos que realizan operaciones repetitivas.
 
@@ -232,7 +232,7 @@ El programa crea hasta tres procesos hijos, ejecuta operaciones de cálculo y co
 
 Finalmente, muestra los PID, la cantidad de despachos y el tiempo transcurrido durante la ejecución.
 
-### 7.6. Comando fileinfo – Información de archivos
+### 7.6. Comando `fileinfo` – Información de archivos
 
 Permite consultar los metadatos de un archivo o directorio existente.
 
@@ -260,7 +260,7 @@ La información mostrada incluye:
 
 Si se proporciona una ruta inexistente o no se puede abrir el archivo, el programa muestra un mensaje de error.
 
-### 7.7. Programa iotest – Pruebas de entrada y salida
+### 7.7. Programa `iotest` – Pruebas de entrada y salida
 
 Permite evaluar las operaciones de lectura y escritura del sistema de archivos utilizando diferentes tamaños de búfer.
 
