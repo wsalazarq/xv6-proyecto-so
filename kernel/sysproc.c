@@ -7,6 +7,7 @@
 #include "proc.h"
 #include "vm.h"
 #include "procinfo.h"
+#include "meminfo.h"
 
 uint64
 sys_getprocs(void)
@@ -122,4 +123,25 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+//recibe la dirección donde el programa de usuario quiere guardar los resultados.
+uint64
+sys_meminfo(void)
+{
+  uint64 addr;
+  struct meminfo info;
+
+  argaddr(0, &addr);
+
+  info.page_size = PGSIZE;  //obtiene el tamaño de página de xv6.
+  info.free_pages = count_free_pages();
+  info.free_memory = info.free_pages * PGSIZE;
+  info.process_virtual_memory = myproc()->sz;  //obtiene el tamaño virtual registrado del proceso actual.
+
+  if (copyout(myproc()->pagetable, myproc()->sz, addr,
+            (char *)&info, sizeof(info)) < 0)
+  return -1;
+
+  return 0;
 }
