@@ -64,6 +64,7 @@ runcmd(struct cmd *cmd)
   struct listcmd *lcmd;
   struct pipecmd *pcmd;
   struct redircmd *rcmd;
+  char tmp[512];
 
   if (cmd == 0)
     exit(1);
@@ -87,6 +88,9 @@ runcmd(struct cmd *cmd)
       fprintf(2, "open %s failed\n", rcmd->file);
       exit(1);
     }
+    if ((rcmd->mode & O_RDWR) && !(rcmd->mode & O_TRUNC))
+      while (read(rcmd->fd, tmp, sizeof(tmp)) > 0)
+        ;
     runcmd(rcmd->cmd);
     break;
 
@@ -395,7 +399,7 @@ parseredirs(struct cmd *cmd, char **ps, char *es)
       cmd = redircmd(cmd, q, eq, O_WRONLY | O_CREATE | O_TRUNC, 1);
       break;
     case '+': // >>
-      cmd = redircmd(cmd, q, eq, O_WRONLY | O_CREATE, 1);
+      cmd = redircmd(cmd, q, eq, O_RDWR | O_CREATE, 1);
       break;
     }
   }
